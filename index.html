@@ -116,11 +116,11 @@
             <h1 class="text-2xl font-header font-extrabold text-emerald-700">Viver Bem</h1>
             <nav class="hidden md:flex gap-6 items-center">
                 <a href="#hero" class="text-slate-700 font-semibold hover:underline">Home</a>
-                <a href="#servicos" class="text-slate-700 font-semibold hover:underline">Serviços</a>
+                <a href="#detalhes-servicos" class="text-slate-700 font-semibold hover:underline">Serviços</a>
                 <a href="#quemsomos" class="text-slate-700 font-semibold hover:underline">Quem Somos</a>
                 <a href="#contato" class="bg-emerald-500 text-white px-4 py-2 rounded-lg font-bold hover:bg-emerald-600 transition">Falar com Especialista</a>
             </nav>
-            <a class="md:hidden text-emerald-700 font-bold" href="#servicos">Menu</a>
+            <a class="md:hidden text-emerald-700 font-bold" href="#detalhes-servicos">Menu</a>
         </div>
     </header>
 
@@ -142,7 +142,9 @@
             <div class="absolute inset-0 flex flex-col justify-center items-center text-white px-6 bg-black/30">
                 <h2 class="text-4xl md:text-5xl font-header font-extrabold mb-4">O melhor cuidado para os nossos pacientes</h2>
                 <p class="max-w-3xl text-lg mb-6">Cuidando de quem você ama com respeito, carinho e dedicação.</p>
-                <a href="#servicos" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-lg shadow-lg transition">Conheça os serviços</a>
+                <a href="#detalhes-servicos" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-lg shadow-lg transition">
+                    Conheça os serviços
+                </a>
             </div>
         </div>
     </section>
@@ -161,39 +163,50 @@
         setInterval(showNextSlide, 5000);
     </script>
 
-    <!-- Nosso diferencial com efeito de recorte -->
-    <section class="relative z-20 -mt-32 bg-white">
+    <section class="relative z-20 -mt-32 bg-white overflow-hidden">
+        <!-- Círculos decorativos -->
+        <div class="absolute -top-20 -left-20 w-72 h-72 border-4 border-green-300 rounded-full opacity-40 animate-pulse"></div> <!-- opacidade aumentada -->
+        <div class="absolute top-10 right-0 w-96 h-96 border-4 border-green-200 rounded-full opacity-40"></div>
+        <div class="absolute bottom-0 -right-20 w-80 h-80 border-4 border-green-100 rounded-full opacity-45"></div>
+
+        <!-- Linhas onduladas pontilhadas maiores -->
+        <svg class="absolute top-0 left-0 w-[200%] h-[150%]" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 150 C400 400, 800 0, 1600 150" stroke="#9AE6B4" stroke-width="2" fill="transparent" stroke-dasharray="10 10" opacity="0.4" />
+            <path d="M0 300 C600 150, 1000 450, 2000 225" stroke="#68D391" stroke-width="2" fill="transparent" stroke-dasharray="6 14" opacity="0.3" />
+            <path d="M0 450 C500 600, 1200 300, 2000 450" stroke="#48BB78" stroke-width="2" fill="transparent" stroke-dasharray="12 12" opacity="0.25" />
+        </svg>
+
         <!-- Curva no topo -->
         <div class="absolute -top-16 w-full h-16 bg-white rounded-t-[60px]"></div>
-        <div class="max-w-6xl mx-auto px-6 py-16">
+
+        <div class="max-w-6xl mx-auto px-6 py-16 relative z-10">
             <h3 class="text-3xl font-bold text-center mb-8">Nosso diferencial:</h3>
             <div class="grid md:grid-cols-3 gap-6">
-                <a href="diff-experiencia.html" class="diff-box block hover:shadow-xl transition" style="background: url('imagens/Experiência.jpg') center/cover no-repeat;">
-                    <div class="overlay-diff"></div>
-                    <div class="content-diff">
-                        <div class="text-xl font-semibold mb-2">Experiência</div>
-                        <div class="text-sm">Com anos de atuação no cuidado domiciliar, combinamos atendimento personalizado e de alta qualidade.</div>
-                    </div>
+                <a href="diff-experiencia.html" class="diff-box block hover:shadow-xl transition">
+                    <img src="imagens/Experiência.jpg" alt="Experiência" class="w-full h-64 object-cover mb-4 rounded-lg">
+                    <div class="text-xl font-semibold mb-2">Experiência</div>
+                    <div class="text-sm">Com anos de atuação no cuidado domiciliar, combinamos atendimento personalizado e de alta qualidade.</div>
                 </a>
 
-                <a href="diff-cuidadoras-treinadas.html" class="diff-box block hover:shadow-xl transition" style="background: url('imagens/Cuidadoras Capacitada.jpg') center/cover no-repeat;">
-                    <div class="overlay-diff"></div>
-                    <div class="content-diff">
-                        <div class="text-xl font-semibold mb-2">Cuidadoras Capacitada</div>
-                        <div class="text-sm">Treinamento constante garante cuidado atento e seguro a todos os pacientes.</div>
-                    </div>
+                <a href="diff-cuidadoras-treinadas.html" class="diff-box block hover:shadow-xl transition">
+                    <img src="imagens/Cuidadoras Capacitada.jpg" alt="Cuidadoras Capacitada" class="w-full h-64 object-cover mb-4 rounded-lg">
+                    <div class="text-xl font-semibold mb-2">Cuidadoras Capacitada</div>
+                    <div class="text-sm">Treinamento constante garante cuidado atento e seguro a todos os pacientes.</div>
                 </a>
 
-                <a href="diff-equipe-multidisciplinar.html" class="diff-box block hover:shadow-xl transition" style="background: url('imagens/Equipe Multidisciplinar.jpg') center/cover no-repeat;">
-                    <div class="overlay-diff"></div>
-                    <div class="content-diff">
-                        <div class="text-xl font-semibold mb-2">Equipe Multidisciplinar</div>
-                        <div class="text-sm">Profissionais qualificados garantem cuidado completo e integrado.</div>
-                    </div>
+                <a href="diff-equipe-multidisciplinar.html" class="diff-box block hover:shadow-xl transition">
+                    <img src="imagens/Equipe Multidisciplinar.jpg" alt="Equipe Multidisciplinar" class="w-full h-64 object-cover mb-4 rounded-lg">
+                    <div class="text-xl font-semibold mb-2">Equipe Multidisciplinar</div>
+                    <div class="text-sm">Profissionais qualificados garantem cuidado completo e integrado.</div>
                 </a>
             </div>
         </div>
     </section>
+
+    </section>
+
+
+
 
     <!-- Quem Somos -->
     <section id="quemsomos" class="py-14 bg-white relative overflow-hidden">
