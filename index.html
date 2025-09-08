@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Viver Bem - Home Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        .font-header {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Card placeholders */
+        .placeholder {
+            background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.03));
+            border-radius: 12px;
+            min-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0f172a;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        /* Service card overlay & button */
+        .card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 8px 20px rgba(2,6,23,0.06);
+        }
+
+            .card .overlay {
+                position: absolute;
+                inset: 0;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                padding: 18px;
+                background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(2,6,23,0.45) 100%);
+                color: #fff;
+                transition: transform .25s ease;
+            }
+
+            .card:hover .overlay {
+                transform: translateY(-8px);
+            }
+
+        .saibamais {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 8px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        /* Diferenciais boxes ajustados */
+        .diff-box {
+            border-radius: 12px;
+            min-height: 240px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            text-align: center;
+            padding: 22px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15); /* Sombra adicionada */
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .diff-box:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            }
+
+            .diff-box .overlay-diff {
+                position: absolute;
+                inset: 0;
+                background: rgba(0,0,0,0.4);
+                z-index: 1;
+            }
+
+            .diff-box .content-diff {
+                position: relative;
+                z-index: 2;
+                color: #fff;
+            }
+
+        /* Sombra suave para imagens das seções */
+        section img {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            section img:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            }
+    </style>
+</head>
+<body class="font-sans text-gray-800 flex flex-col min-h-screen pt-20">
+
+    <!-- Header fixo -->
+    <header class="bg-white/40 backdrop-blur-md fixed w-full top-0 left-0 z-50 shadow-md">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <h1 class="text-2xl font-header font-extrabold text-emerald-700">Viver Bem</h1>
+            <nav class="hidden md:flex gap-6 items-center">
+                <a href="#hero" class="text-slate-700 font-semibold hover:underline">Home</a>
+                <a href="#servicos" class="text-slate-700 font-semibold hover:underline">Serviços</a>
+                <a href="#quemsomos" class="text-slate-700 font-semibold hover:underline">Quem Somos</a>
+                <a href="#contato" class="bg-emerald-500 text-white px-4 py-2 rounded-lg font-bold hover:bg-emerald-600 transition">Falar com Especialista</a>
+            </nav>
+            <a class="md:hidden text-emerald-700 font-bold" href="#servicos">Menu</a>
+        </div>
+    </header>
+
+    <!-- Hero com Carrossel Fullscreen -->
+    <section id="hero" class="relative h-screen w-full overflow-hidden">
+        <div class="carousel relative w-full h-full">
+            <!-- Slides -->
+            <div class="slide absolute inset-0 transition-opacity duration-1000 opacity-100">
+                <img src="imagens/carrossel 1.jpg" alt="Carrossel 1" class="w-full h-full object-cover">
+            </div>
+            <div class="slide absolute inset-0 transition-opacity duration-1000 opacity-0">
+                <img src="imagens/carrossel 2.jpg" alt="Carrossel 2" class="w-full h-full object-cover">
+            </div>
+            <div class="slide absolute inset-0 transition-opacity duration-1000 opacity-0">
+                <img src="imagens/carrossel 3.jpg" alt="Carrossel 3" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Texto sobre o carrossel -->
+            <div class="absolute inset-0 flex flex-col justify-center items-center text-white px-6 bg-black/30">
+                <h2 class="text-4xl md:text-5xl font-header font-extrabold mb-4">O melhor cuidado para os nossos pacientes</h2>
+                <p class="max-w-3xl text-lg mb-6">Cuidando de quem você ama com respeito, carinho e dedicação.</p>
+                <a href="#servicos" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-lg shadow-lg transition">Conheça os serviços</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Script do Carrossel -->
+    <script>
+        const slides = document.querySelectorAll(".slide");
+        let currentIndex = 0;
+        function showNextSlide() {
+            slides[currentIndex].classList.remove("opacity-100");
+            slides[currentIndex].classList.add("opacity-0");
+            currentIndex = (currentIndex + 1) % slides.length;
+            slides[currentIndex].classList.remove("opacity-0");
+            slides[currentIndex].classList.add("opacity-100");
+        }
+        setInterval(showNextSlide, 5000);
+    </script>
+
+    <!-- Nosso diferencial com efeito de recorte -->
+    <section class="relative z-20 -mt-32 bg-white">
+        <!-- Curva no topo -->
+        <div class="absolute -top-16 w-full h-16 bg-white rounded-t-[60px]"></div>
+        <div class="max-w-6xl mx-auto px-6 py-16">
+            <h3 class="text-3xl font-bold text-center mb-8">Nosso diferencial:</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                <a href="diff-experiencia.html" class="diff-box block hover:shadow-xl transition" style="background: url('imagens/Experiência.jpg') center/cover no-repeat;">
+                    <div class="overlay-diff"></div>
+                    <div class="content-diff">
+                        <div class="text-xl font-semibold mb-2">Experiência</div>
+                        <div class="text-sm">Com anos de atuação no cuidado domiciliar, combinamos atendimento personalizado e de alta qualidade.</div>
+                    </div>
+                </a>
+
+                <a href="diff-cuidadoras-treinadas.html" class="diff-box block hover:shadow-xl transition" style="background: url('imagens/Cuidadoras Capacitada.jpg') center/cover no-repeat;">
+                    <div class="overlay-diff"></div>
+                    <div class="content-diff">
+                        <div class="text-xl font-semibold mb-2">Cuidadoras Capacitada</div>
+                        <div class="text-sm">Treinamento constante garante cuidado atento e seguro a todos os pacientes.</div>
+                    </div>
+                </a>
+
+                <a href="diff-equipe-multidisciplinar.html" class="diff-box block hover:shadow-xl transition" style="background: url('imagens/Equipe Multidisciplinar.jpg') center/cover no-repeat;">
+                    <div class="overlay-diff"></div>
+                    <div class="content-diff">
+                        <div class="text-xl font-semibold mb-2">Equipe Multidisciplinar</div>
+                        <div class="text-sm">Profissionais qualificados garantem cuidado completo e integrado.</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quem Somos -->
+    <section id="quemsomos" class="py-14 bg-white relative overflow-hidden">
+        <svg class="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0,0 C400,300 800,0 1200,400 L1200,0 L0,0 Z" fill="none" stroke="#10b981" stroke-width="3" stroke-opacity="0.08" />
+            <path d="M0,150 C300,500 900,50 1200,350 L1200,0 L0,0 Z" fill="none" stroke="#10b981" stroke-width="3" stroke-opacity="0.08" />
+            <path d="M0,300 C350,600 850,150 1200,450 L1200,0 L0,0 Z" fill="none" stroke="#10b981" stroke-width="3" stroke-opacity="0.08" />
+        </svg>
+
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center relative z-10">
+            <div>
+                <h3 class="text-2xl font-bold mb-4"> Quem Somos </h3>
+                <p class="text-slate-700">
+                    Viver Bem foi criada para ajudar famílias a encontrar cuidadores qualificados, competentes e confiáveis.
+                    Somos uma empresa 100% online, conectando pessoas a profissionais de forma prática, segura e ágil.
+                    Cada cuidador é cuidadosamente avaliado, garantindo experiência e dedicação alinhadas às necessidades de quem precisa de cuidado.
+                    Nosso objetivo é tornar o cuidado simples, seguro e acolhedor, proporcionando tranquilidade às famílias.
+                    Valorizamos tanto a segurança e bem-estar dos familiares quanto a competência dos cuidadores.
+                    Com a Home Cre, cuidar de quem você ama se torna mais fácil e confiável.
+                </p>
+            </div>
+            <div class="flex justify-end -mr-12 md:-mr-24 relative z-10">
+                <img src="imagens/sorrindo-mulher-senior-sentando-ligado-sofa-xicara-cafe-segurando-frente-enfermeira.jpg" alt="Tudo para a sua saúde" class="h-[600px] w-auto rounded-lg object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- Tudo para a sua saúde -->
+    <section id="tudosaude" class="py-14 bg-white relative overflow-hidden">
+        <svg class="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0,0 C400,300 800,0 1200,400 L1200,0 L0,0 Z" fill="none" stroke="#10b981" stroke-width="3" stroke-opacity="0.08" />
+            <path d="M0,150 C300,500 900,50 1200,350 L1200,0 L0,0 Z" fill="none" stroke="#10b981" stroke-width="3" stroke-opacity="0.08" />
+            <path d="M0,300 C350,600 850,150 1200,450 L1200,0 L0,0 Z" fill="none" stroke="#10b981" stroke-width="3" stroke-opacity="0.08" />
+        </svg>
+
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center relative z-10">
+            <div>
+                <h3 class="text-2xl font-bold mb-4">Tudo para a sua saúde</h3>
+                <p class="text-slate-700">
+                    Cuidando com respeito e carinho, para que cada fase da vida seja vivida com dignidade e conforto, proporcionando atenção personalizada, segurança emocional e qualidade de vida, valorizando a autonomia e o bem-estar de cada pessoa.
+                </p>
+            </div>
+            <div class="flex justify-end -mr-12 md:-mr-24 relative z-10">
+                <img src="imagens/Tudo para a sua saúde.jpg" alt="Tudo para a sua saúde" class="h-[600px] w-auto rounded-lg object-cover">
+            </div>
+        </div>
+    </section>
+    <!-- Serviços Detalhados -->
+    <section id="detalhes-servicos" class="py-14 bg-gray-50 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6">
+            <!-- Título principal em preto -->
+            <h3 class="text-3xl font-bold text-center mb-8 text-slate-900">Serviços</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+
+                <!-- Card 1 -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h4 class="text-xl font-semibold mb-2 text-emerald-500">Recrutamento de Cuidadoras de Idosos</h4>
+                    <p>Selecionamos cuidadoras qualificadas para cuidar do seu familiar, com análise de experiência e referências.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h4 class="text-xl font-semibold mb-2 text-emerald-500">Contrato Online no Ato da Contratação</h4>
+                    <ul class="list-disc pl-5 text-slate-700">
+                        <li>O contrato é gerado no momento da contratação, com regras claras sobre o período de experiência e pagamento.</li>
+                        <li>O valor é definido de acordo com a quantidade de dias ou fixo, conforme escolha da família.</li>
+                        <li>A contratação direta da cuidadora pela família só é permitida após 6 meses de experiência.</li>
+                        <li>Caso a família contrate a cuidadora antes desse prazo, será aplicada multa.</li>
+                        <li>O nome da pessoa só será incluído no SPC se o pagamento combinado não for efetuado.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h4 class="text-xl font-semibold mb-2 text-emerald-500">Acompanhamento e Suporte</h4>
+                    <p>Durante o período de experiência, oferecemos acompanhamento para garantir que tudo esteja adequado às expectativas da família e do cuidador.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h4 class="text-xl font-semibold mb-2 text-emerald-500">Garantia de Qualidade</h4>
+                    <p>Se houver qualquer problema durante o período de experiência, ajudamos a substituir a cuidadora rapidamente.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+    <!-- Contato -->
+    <section id="contato" class="py-16 bg-gray-50">
+        <div class="max-w-3xl mx-auto px-6">
+            <h3 class="text-2xl font-bold mb-6 text-center">Entre em contato</h3>
+            <form class="grid gap-4">
+                <input type="text" placeholder="Seu nome" class="border p-3 rounded" />
+                <input type="email" placeholder="Seu email" class="border p-3 rounded" />
+                <textarea placeholder="Mensagem" class="border p-3 rounded"></textarea>
+                <button class="bg-emerald-500 text-white px-5 py-3 rounded font-bold hover:bg-emerald-600 transition" type="submit">Enviar</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t">
+        <div class="max-w-6xl mx-auto px-6 py-8 grid md:grid-cols-3 gap-6">
+            <div>
+                <h4 class="font-semibold mb-2">Contato</h4>
+                <p>Telefone: (11) 1234-5678</p>
+                <p>Email: contato@viverbem.com</p>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-2">Endereço</h4>
+                <p>Rua das Flores, 123 - São Paulo, SP</p>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-2">Links</h4>
+                <ul class="text-sm text-slate-600">
+                    <li><a href="#hero" class="hover:underline">Home</a></li>
+                    <li><a href="#servicos" class="hover:underline">Serviços</a></li>
+                    <li><a href="#contato" class="hover:underline">Contato</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center text-sm text-slate-500 pb-6">© 2025 Viver Bem - Home Care. Todos os direitos reservados.</div>
+    </footer>
+
+</body>
+</html>
