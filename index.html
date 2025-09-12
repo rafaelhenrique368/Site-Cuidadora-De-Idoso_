@@ -70,7 +70,7 @@
             justify-content: center;
             text-align: center;
             padding: 22px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15); /* Sombra adicionada */
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
             position: relative;
             overflow: hidden;
             background-size: cover;
@@ -106,6 +106,35 @@
                 transform: translateY(-5px);
                 box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
             }
+
+        /* Cores azul bebê para círculos e linhas decorativas */
+        .border-green-300 {
+            border-color: #7DD3FC !important;
+        }
+
+        .border-green-200 {
+            border-color: #BAE6FD !important;
+        }
+
+        .border-green-100 {
+            border-color: #E0F2FE !important;
+        }
+
+        svg path[stroke="#9AE6B4"] {
+            stroke: #7DD3FC !important;
+        }
+
+        svg path[stroke="#68D391"] {
+            stroke: #BAE6FD !important;
+        }
+
+        svg path[stroke="#48BB78"] {
+            stroke: #E0F2FE !important;
+        }
+
+        h4.text-emerald-500 {
+            color: #7DD3FC !important;
+        }
     </style>
 </head>
 <body class="font-sans text-gray-800 flex flex-col min-h-screen pt-20">
@@ -113,16 +142,20 @@
     <!-- Header fixo -->
     <header class="bg-white/40 backdrop-blur-md fixed w-full top-0 left-0 z-50 shadow-md">
         <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-            <h1 class="text-2xl font-header font-extrabold text-emerald-700">Viver Bem</h1>
+            <!-- Substituindo o texto pelo logo/imagem maior -->
+            <a href="#hero">
+                <img src="imagens/titulo.png" alt="Viver Bem" class="h-16 sm:h-20 object-contain">
+            </a>
             <nav class="hidden md:flex gap-6 items-center">
                 <a href="#hero" class="text-slate-700 font-semibold hover:underline">Home</a>
                 <a href="#detalhes-servicos" class="text-slate-700 font-semibold hover:underline">Serviços</a>
                 <a href="#quemsomos" class="text-slate-700 font-semibold hover:underline">Quem Somos</a>
-                <a href="#contato" class="bg-emerald-500 text-white px-4 py-2 rounded-lg font-bold hover:bg-emerald-600 transition">Falar com Especialista</a>
+                <a href="#contato" class="bg-blue-400 text-white px-4 py-2 rounded-lg font-bold hover:bg-blue-500 transition">Falar com Especialista</a>
             </nav>
-            <a class="md:hidden text-emerald-700 font-bold" href="#detalhes-servicos">Menu</a>
+            <a class="md:hidden text-blue-400 font-bold" href="#detalhes-servicos">Menu</a>
         </div>
     </header>
+
 
     <!-- Hero com Carrossel Fullscreen -->
     <section id="hero" class="relative h-screen w-full overflow-hidden">
@@ -142,7 +175,7 @@
             <div class="absolute inset-0 flex flex-col justify-center items-center text-white px-6 bg-black/30">
                 <h2 class="text-4xl md:text-5xl font-header font-extrabold mb-4">O melhor cuidado para os nossos pacientes</h2>
                 <p class="max-w-3xl text-lg mb-6">Cuidando de quem você ama com respeito, carinho e dedicação.</p>
-                <a href="#detalhes-servicos" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-lg shadow-lg transition">
+                <a href="#detalhes-servicos" class="bg-blue-400 hover:bg-blue-500 text-white font-bold px-6 py-3 rounded-lg shadow-lg transition">
                     Conheça os serviços
                 </a>
             </div>
@@ -165,15 +198,15 @@
 
     <section class="relative z-20 -mt-32 bg-white overflow-hidden">
         <!-- Círculos decorativos -->
-        <div class="absolute -top-20 -left-20 w-72 h-72 border-4 border-green-300 rounded-full opacity-40 animate-pulse"></div> <!-- opacidade aumentada -->
-        <div class="absolute top-10 right-0 w-96 h-96 border-4 border-green-200 rounded-full opacity-40"></div>
-        <div class="absolute bottom-0 -right-20 w-80 h-80 border-4 border-green-100 rounded-full opacity-45"></div>
+        <div class="absolute -top-20 -left-20 w-72 h-72 border-4 border-blue-300 rounded-full opacity-40 animate-pulse"></div>
+        <div class="absolute top-10 right-0 w-96 h-96 border-4 border-blue-200 rounded-full opacity-40"></div>
+        <div class="absolute bottom-0 -right-20 w-80 h-80 border-4 border-blue-100 rounded-full opacity-45"></div>
 
         <!-- Linhas onduladas pontilhadas maiores -->
         <svg class="absolute top-0 left-0 w-[200%] h-[150%]" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 150 C400 400, 800 0, 1600 150" stroke="#9AE6B4" stroke-width="2" fill="transparent" stroke-dasharray="10 10" opacity="0.4" />
-            <path d="M0 300 C600 150, 1000 450, 2000 225" stroke="#68D391" stroke-width="2" fill="transparent" stroke-dasharray="6 14" opacity="0.3" />
-            <path d="M0 450 C500 600, 1200 300, 2000 450" stroke="#48BB78" stroke-width="2" fill="transparent" stroke-dasharray="12 12" opacity="0.25" />
+            <path d="M0 150 C400 400, 800 0, 1600 150" stroke="#7DD3FC" stroke-width="2" fill="transparent" stroke-dasharray="10 10" opacity="0.4" />
+            <path d="M0 300 C600 150, 1000 450, 2000 225" stroke="#BAE6FD" stroke-width="2" fill="transparent" stroke-dasharray="6 14" opacity="0.3" />
+            <path d="M0 450 C500 600, 1200 300, 2000 450" stroke="#E0F2FE" stroke-width="2" fill="transparent" stroke-dasharray="12 12" opacity="0.25" />
         </svg>
 
         <!-- Curva no topo -->
@@ -203,17 +236,12 @@
         </div>
     </section>
 
-    </section>
-
-
-
-
     <!-- Quem Somos -->
     <section id="quemsomos" class="py-14 bg-white relative overflow-hidden">
         <svg class="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-            <path d="M0,0 C400,300 800,0 1200,400 L1200,0 L0,0 Z" fill="none" stroke="#10b981" stroke-width="3" stroke-opacity="0.08" />
-            <path d="M0,150 C300,500 900,50 1200,350 L1200,0 L0,0 Z" fill="none" stroke="#10b981" stroke-width="3" stroke-opacity="0.08" />
-            <path d="M0,300 C350,600 850,150 1200,450 L1200,0 L0,0 Z" fill="none" stroke="#10b981" stroke-width="3" stroke-opacity="0.08" />
+            <path d="M0,0 C400,300 800,0 1200,400 L1200,0 L0,0 Z" fill="none" stroke="#7DD3FC" stroke-width="3" stroke-opacity="0.08" />
+            <path d="M0,150 C300,500 900,50 1200,350 L1200,0 L0,0 Z" fill="none" stroke="#BAE6FD" stroke-width="3" stroke-opacity="0.08" />
+            <path d="M0,300 C350,600 850,150 1200,450 L1200,0 L0,0 Z" fill="none" stroke="#E0F2FE" stroke-width="3" stroke-opacity="0.08" />
         </svg>
 
         <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center relative z-10">
@@ -234,12 +262,38 @@
         </div>
     </section>
 
+    <!-- Vídeo Institucional -->
+    <section id="video" class="py-16 bg-gray-50 relative overflow-hidden">
+
+        <!-- Círculos decorativos -->
+        <div class="absolute -top-12 -left-12 sm:-top-20 sm:-left-20 w-48 sm:w-72 h-48 sm:h-72 border-4 border-blue-300 rounded-full opacity-40 animate-pulse"></div>
+        <div class="absolute top-8 right-0 w-72 sm:w-96 h-72 sm:h-96 border-4 border-blue-200 rounded-full opacity-40"></div>
+        <div class="absolute bottom-0 -right-12 sm:-right-20 w-64 sm:w-80 h-64 sm:h-80 border-4 border-blue-100 rounded-full opacity-45"></div>
+
+        <!-- Linhas onduladas pontilhadas -->
+        <svg class="absolute top-0 left-0 w-[200%] h-[150%]" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 150 C400 400, 800 0, 1600 150" stroke="#7DD3FC" stroke-width="2" fill="transparent" stroke-dasharray="10 10" opacity="0.4" />
+            <path d="M0 300 C600 150, 1000 450, 2000 225" stroke="#BAE6FD" stroke-width="2" fill="transparent" stroke-dasharray="6 14" opacity="0.3" />
+            <path d="M0 450 C500 600, 1200 300, 2000 450" stroke="#E0F2FE" stroke-width="2" fill="transparent" stroke-dasharray="12 12" opacity="0.25" />
+        </svg>
+
+        <div class="max-w-6xl mx-auto px-6 text-center relative z-10">
+            <h3 class="text-2xl sm:text-3xl font-bold mb-6">Assista ao nosso vídeo</h3>
+            <div class="relative w-full max-w-sm sm:max-w-md mx-auto rounded-lg overflow-hidden shadow-lg bg-gray-200">
+                <video controls class="w-auto h-[500px] sm:h-[600px] mx-auto rounded-lg object-contain" poster="video/video-poster.jpg" onerror="this.style.filter='blur(8px) brightness(0.6)';">
+                    <source src="video/video.mp4" type="video/mp4">
+                    Seu navegador não suporta a reprodução de vídeo.
+                </video>
+            </div>
+        </div>
+    </section>
+
     <!-- Tudo para a sua saúde -->
     <section id="tudosaude" class="py-14 bg-white relative overflow-hidden">
         <svg class="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-            <path d="M0,0 C400,300 800,0 1200,400 L1200,0 L0,0 Z" fill="none" stroke="#10b981" stroke-width="3" stroke-opacity="0.08" />
-            <path d="M0,150 C300,500 900,50 1200,350 L1200,0 L0,0 Z" fill="none" stroke="#10b981" stroke-width="3" stroke-opacity="0.08" />
-            <path d="M0,300 C350,600 850,150 1200,450 L1200,0 L0,0 Z" fill="none" stroke="#10b981" stroke-width="3" stroke-opacity="0.08" />
+            <path d="M0,0 C400,300 800,0 1200,400 L1200,0 L0,0 Z" fill="none" stroke="#7DD3FC" stroke-width="3" stroke-opacity="0.08" />
+            <path d="M0,150 C300,500 900,50 1200,350 L1200,0 L0,0 Z" fill="none" stroke="#BAE6FD" stroke-width="3" stroke-opacity="0.08" />
+            <path d="M0,300 C350,600 850,150 1200,450 L1200,0 L0,0 Z" fill="none" stroke="#E0F2FE" stroke-width="3" stroke-opacity="0.08" />
         </svg>
 
         <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center relative z-10">
@@ -254,22 +308,20 @@
             </div>
         </div>
     </section>
+
     <!-- Serviços Detalhados -->
     <section id="detalhes-servicos" class="py-14 bg-gray-50 relative overflow-hidden">
         <div class="max-w-6xl mx-auto px-6">
-            <!-- Título principal em preto -->
             <h3 class="text-3xl font-bold text-center mb-8 text-slate-900">Serviços</h3>
             <div class="grid md:grid-cols-2 gap-8">
 
-                <!-- Card 1 -->
                 <div class="bg-white rounded-lg shadow-lg p-6">
-                    <h4 class="text-xl font-semibold mb-2 text-emerald-500">Recrutamento de Cuidadoras de Idosos</h4>
+                    <h4 class="text-xl font-semibold mb-2 text-blue-400">Recrutamento de Cuidadoras de Idosos</h4>
                     <p>Selecionamos cuidadoras qualificadas para cuidar do seu familiar, com análise de experiência e referências.</p>
                 </div>
 
-                <!-- Card 2 -->
                 <div class="bg-white rounded-lg shadow-lg p-6">
-                    <h4 class="text-xl font-semibold mb-2 text-emerald-500">Contrato Online no Ato da Contratação</h4>
+                    <h4 class="text-xl font-semibold mb-2 text-blue-400">Contrato Online no Ato da Contratação</h4>
                     <ul class="list-disc pl-5 text-slate-700">
                         <li>O contrato é gerado no momento da contratação, com regras claras sobre o período de experiência e pagamento.</li>
                         <li>O valor é definido de acordo com a quantidade de dias ou fixo, conforme escolha da família.</li>
@@ -279,36 +331,17 @@
                     </ul>
                 </div>
 
-                <!-- Card 3 -->
                 <div class="bg-white rounded-lg shadow-lg p-6">
-                    <h4 class="text-xl font-semibold mb-2 text-emerald-500">Acompanhamento e Suporte</h4>
+                    <h4 class="text-xl font-semibold mb-2 text-blue-400">Acompanhamento e Suporte</h4>
                     <p>Durante o período de experiência, oferecemos acompanhamento para garantir que tudo esteja adequado às expectativas da família e do cuidador.</p>
                 </div>
 
-                <!-- Card 4 -->
                 <div class="bg-white rounded-lg shadow-lg p-6">
-                    <h4 class="text-xl font-semibold mb-2 text-emerald-500">Garantia de Qualidade</h4>
+                    <h4 class="text-xl font-semibold mb-2 text-blue-400">Garantia de Qualidade</h4>
                     <p>Se houver qualquer problema durante o período de experiência, ajudamos a substituir a cuidadora rapidamente.</p>
                 </div>
 
             </div>
-        </div>
-    </section>
-
-
-
-
-
-    <!-- Contato -->
-    <section id="contato" class="py-16 bg-gray-50">
-        <div class="max-w-3xl mx-auto px-6">
-            <h3 class="text-2xl font-bold mb-6 text-center">Entre em contato</h3>
-            <form class="grid gap-4">
-                <input type="text" placeholder="Seu nome" class="border p-3 rounded" />
-                <input type="email" placeholder="Seu email" class="border p-3 rounded" />
-                <textarea placeholder="Mensagem" class="border p-3 rounded"></textarea>
-                <button class="bg-emerald-500 text-white px-5 py-3 rounded font-bold hover:bg-emerald-600 transition" type="submit">Enviar</button>
-            </form>
         </div>
     </section>
 
